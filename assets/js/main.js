@@ -2,6 +2,8 @@
   var staticMode = /[?&]static/.test(location.search);
   var reduced = staticMode || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced) document.documentElement.classList.add('reduced');
+  var hasGSAP0 = typeof gsap !== 'undefined';
+  if (reduced || !hasGSAP0) document.documentElement.classList.remove('motion');
   var hasGSAP = typeof gsap !== 'undefined';
   if (hasGSAP && typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
@@ -181,7 +183,7 @@
       gsap.to(lines, { yPercent: 0, opacity: 1, duration: 1.15, ease: 'expo.out', stagger: 0.07, delay: 0.1 });
     }
     var fade = document.querySelectorAll('.hero-assoc, .hero-side, .hero-video, .hero-badge, .hero-year');
-    if (fade.length) gsap.from(fade, { y: 26, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.45 });
+    if (fade.length) gsap.fromTo(fade, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.08, delay: 0.45 });
     var hm = document.querySelector('.hero-media img');
     if (hm) gsap.from(hm, { scale: 1.08, duration: 1.8, ease: 'power3.out' });
     initScroll();
