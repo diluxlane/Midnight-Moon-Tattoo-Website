@@ -290,7 +290,8 @@ p{margin:0 0 1em}
 .prose li{margin-bottom:8px}
 .callout{background:var(--card);border-left:2px solid var(--orange);border-radius:var(--r-s);padding:18px 20px;margin:22px 0}
 /* reveal defaults */
-.rv{opacity:0;transform:translateY(34px)}
+.motion .rv{opacity:0;transform:translateY(34px)}
+.motion .hero-title .hl,.motion .hero-assoc,.motion .hero-side,.motion .hero-video,.motion .hero-badge,.motion .hero-year{opacity:0}
 .w{display:inline-block;will-change:transform}
 .btn .arrow{transition:transform .35s var(--ease)}
 .btn:hover .arrow{transform:translateX(4px)}
